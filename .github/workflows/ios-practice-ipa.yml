@@ -6,6 +6,7 @@ on:
     branches:
       - offline-practice-assist-timewarp
       - offline-assist-combo
+      - offline-replay-hidden-dt
     paths:
       - "osu.iOS/**"
       - "osu.iOS.props"
