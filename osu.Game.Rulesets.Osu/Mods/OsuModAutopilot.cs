@@ -33,13 +33,13 @@ namespace osu.Game.Rulesets.Osu.Mods
             typeof(ModTouchDevice)
         };
 
-        private OsuInputManager inputManager = null!;
+        protected OsuInputManager inputManager = null!;
 
-        private List<OsuReplayFrame> replayFrames = null!;
+        protected List<OsuReplayFrame> replayFrames = null!;
 
-        private int currentFrame = -1;
+        protected int currentFrame = -1;
 
-        public void Update(Playfield playfield)
+        public virtual void Update(Playfield playfield)
         {
             if (currentFrame == replayFrames.Count - 1) return;
 
