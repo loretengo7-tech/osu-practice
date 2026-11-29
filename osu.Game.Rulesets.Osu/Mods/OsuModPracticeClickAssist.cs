@@ -3,6 +3,8 @@
 
 using System;
 using System.Linq;
+using osu.Framework.Bindables;
+using osu.Game.Configuration;
 using osu.Framework.Localisation;
 
 namespace osu.Game.Rulesets.Osu.Mods
@@ -18,6 +20,16 @@ namespace osu.Game.Rulesets.Osu.Mods
         public override string Acronym => "CA";
         public override LocalisableString Description => "Assist clicks when you aim or touch a hittable object. This does not move your cursor.";
         public override bool Ranked => false;
+
+        [SettingSource("Click intensity", "100% uses the normal Relax hit window; lower values require more precise timing.")]
+        public BindableFloat Intensity { get; } = new BindableFloat(100)
+        {
+            MinValue = 0,
+            MaxValue = 100,
+            Precision = 1,
+        };
+
+        protected override float ClickAssistIntensity => Intensity.Value;
 
         public override Type[] IncompatibleMods =>
             base.IncompatibleMods.Where(mod => mod != typeof(OsuModAutopilot)).ToArray();
