@@ -218,6 +218,7 @@ namespace osu.Game.Rulesets.Osu
                         new MultiMod(new OsuModAutoplay(), new OsuModCinema()),
                         new OsuModRelax(),
                         new OsuModPracticeClickAssist(),
+                        new OsuModPracticeAimAssist(),
                         new OsuModAutopilot(),
                         new OsuModSpunOut(),
                     };
