@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - offline-practice-assist-timewarp
+      - offline-assist-combo
     paths:
       - "osu.iOS/**"
       - "osu.iOS.props"
