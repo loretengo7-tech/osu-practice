@@ -37,34 +37,34 @@ namespace osu.Game.Rulesets.Osu.Mods
 
         public override void Update(Playfield playfield)
         {
-            if (ReplayFrames == null || replayFrames.Count == 0)
+            if (ReplayFrames == null || ReplayFrames.Count == 0)
                 return;
 
-            if (replayFrames.Count == 1)
+            if (ReplayFrames.Count == 1)
             {
-                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(replayFrames[0].Position) }.Apply(InputManager.CurrentState, inputManager);
+                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(ReplayFrames[0].Position) }.Apply(InputManager.CurrentState, InputManager);
                 return;
             }
 
             double time = playfield.Clock.CurrentTime;
 
-            if (time <= replayFrames[0].Time)
+            if (time <= ReplayFrames[0].Time)
             {
-                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(replayFrames[0].Position) }.Apply(inputManager.CurrentState, inputManager);
+                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(ReplayFrames[0].Position) }.Apply(InputManager.CurrentState, InputManager);
                 return;
             }
 
-            while (CurrentFrame < replayFrames.Count - 2 && replayFrames[currentFrame + 1].Time < time)
-                currentFrame++;
+            while (CurrentFrame < ReplayFrames.Count - 2 && ReplayFrames[CurrentFrame + 1].Time < time)
+                CurrentFrame++;
 
-            if (currentFrame >= replayFrames.Count - 1)
+            if (CurrentFrame >= ReplayFrames.Count - 1)
             {
-                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(replayFrames[replayFrames.Count - 1].Position) }.Apply(inputManager.CurrentState, inputManager);
+                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(ReplayFrames[ReplayFrames.Count - 1].Position) }.Apply(InputManager.CurrentState, InputManager);
                 return;
             }
 
-            OsuReplayFrame from = replayFrames[currentFrame];
-            OsuReplayFrame to = replayFrames[currentFrame + 1];
+            OsuReplayFrame from = ReplayFrames[CurrentFrame];
+            OsuReplayFrame to = ReplayFrames[CurrentFrame + 1];
             double duration = to.Time - from.Time;
             float progress = duration <= 0 ? 1 : (float)Math.Clamp((time - from.Time) / duration, 0, 1);
 
@@ -74,7 +74,7 @@ namespace osu.Game.Rulesets.Osu.Mods
             eased = progress + (eased - progress) * smoothing;
 
             Vector2 position = from.Position + (to.Position - from.Position) * eased;
-            new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(position) }.Apply(inputManager.CurrentState, inputManager);
+            new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(position) }.Apply(InputManager.CurrentState, InputManager);
         }
     }
 }
