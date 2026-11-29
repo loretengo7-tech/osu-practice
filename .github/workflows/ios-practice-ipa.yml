@@ -1,0 +1,61 @@
+name: iOS Practice IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - offline-practice-assist-timewarp
+    paths:
+      - "osu.iOS/**"
+      - "osu.iOS.props"
+      - "osu.Game/**"
+      - "osu.Game.Rulesets.Osu/**"
+      - ".github/workflows/ios-practice-ipa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Install iOS workload
+        run: dotnet workload install ios
+
+      - name: Restore iOS solution
+        run: dotnet workload restore osu.iOS.slnf
+
+      - name: Publish unsigned iOS IPA
+        run: >
+          dotnet publish osu.iOS/osu.iOS.csproj
+          -c Release
+          -f net10.0-ios
+          -p:RuntimeIdentifier=ios-arm64
+          -p:BuildIpa=true
+          -p:EnableCodeSigning=false
+          -p:CodesignKey=
+          -p:CodesignProvision=
+
+      - name: Locate IPA
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          find osu.iOS/bin/Release -type f -name "*.ipa" -print -exec cp {} artifacts/ \;
+          test -n "$(find artifacts -maxdepth 1 -name '*.ipa' -print -quit)"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: osu-practice-ios-unsigned
+          path: artifacts/*.ipa
+          if-no-files-found: error
+          retention-days: 7
