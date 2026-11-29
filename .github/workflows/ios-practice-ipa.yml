@@ -31,8 +31,8 @@ jobs:
       - name: Install iOS workload
         run: dotnet workload install ios
 
-      - name: Restore iOS solution
-        run: dotnet workload restore osu.iOS.slnf
+      - name: Restore iOS project
+        run: dotnet restore osu.iOS/osu.iOS.csproj -p:RuntimeIdentifier=ios-arm64
 
       - name: Publish unsigned iOS IPA
         run: >
