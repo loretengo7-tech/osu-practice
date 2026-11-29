@@ -185,6 +185,7 @@ namespace osu.Game.Rulesets.Osu
                     {
                         new OsuModEasy(),
                         new OsuModNoFail(),
+                        new OsuModPracticeTimewarp(),
                         new MultiMod(new OsuModHalfTime(), new OsuModDaycore()),
                     };
 
@@ -216,6 +217,7 @@ namespace osu.Game.Rulesets.Osu
                     {
                         new MultiMod(new OsuModAutoplay(), new OsuModCinema()),
                         new OsuModRelax(),
+                        new OsuModPracticeClickAssist(),
                         new OsuModAutopilot(),
                         new OsuModSpunOut(),
                     };
