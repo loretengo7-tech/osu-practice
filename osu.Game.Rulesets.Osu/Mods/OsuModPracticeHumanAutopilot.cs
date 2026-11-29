@@ -40,6 +40,12 @@ namespace osu.Game.Rulesets.Osu.Mods
             if (replayFrames == null || replayFrames.Count == 0)
                 return;
 
+            if (replayFrames.Count == 1)
+            {
+                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(replayFrames[0].Position) }.Apply(inputManager.CurrentState, inputManager);
+                return;
+            }
+
             double time = playfield.Clock.CurrentTime;
 
             if (time <= replayFrames[0].Time)
