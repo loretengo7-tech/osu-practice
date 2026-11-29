@@ -12,7 +12,6 @@ using osu.Framework.Input.Events;
 using osu.Framework.Screens;
 using osu.Game.Beatmaps;
 using osu.Game.Configuration;
-using osu.Game.Graphics.Containers;
 using osu.Game.Input.Bindings;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Scoring;
@@ -68,7 +67,8 @@ namespace osu.Game.Screens.Play
         }
 
         public ReplayPlayer(Score score, PlayerConfiguration? configuration = null)
-            : this((_, _) => score, configuration)
+            // Replay-only mod transformations must not mutate the stored score or its results.
+            : this((_, _) => score.DeepClone(), configuration)
         {
         }
 
@@ -131,13 +131,9 @@ namespace osu.Game.Screens.Play
 
         public override void OnEntering(ScreenTransitionEvent e)
         {
-            // Practice Timewarp is a gameplay-only aid. Replays must always start at normal
-            // speed, including their audio, regardless of the rate used during the original play.
-            foreach (var rateAdjust in GameplayState.Mods.OfType<ModRateAdjust>())
-            {
-                rateAdjust.SpeedChange.Value = 1.0;
-            }
-
+            // ReplayPlayerLoader has already applied replay-only options. Preserve the saved
+            // Practice Timewarp rate when Replay DT is off; when Replay DT is on, Timewarp
+            // has been replaced with the standard Double Time mod, including its audio rate.
             base.OnEntering(e);
         }
 
