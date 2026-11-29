@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using osu.Framework.Audio;
+using osu.Game.Configuration;
 using osu.Framework.Bindables;
 using osu.Framework.Localisation;
 using osu.Game.Overlays.Settings;
