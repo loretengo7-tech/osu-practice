@@ -30,6 +30,7 @@ namespace osu.Game.Rulesets.Osu.Mods
             typeof(ModAutoplay),
             typeof(OsuModMagnetised),
             typeof(OsuModRepel),
+            typeof(OsuModRelax),
             typeof(ModTouchDevice)
         };
 
