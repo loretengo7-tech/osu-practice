@@ -108,23 +108,9 @@ namespace osu.Game.Screens.Play
 
             ReplayOverlay.Settings.AddAtStart(playbackSettings);
 
-            OsuTextFlowContainer message = new OsuTextFlowContainer(cp => cp.Font = OsuFont.Style.Body) { AutoSizeAxes = Axes.Both };
-            message.AddText("Watching ");
-            message.AddText(Score.ScoreInfo.User.Username, s => s.Font = s.Font.With(weight: FontWeight.SemiBold));
-            message.AddText(" play ");
-            message.AddText(Beatmap.Value.BeatmapInfo.GetDisplayTitleRomanisable(), s => s.Font = s.Font.With(weight: FontWeight.SemiBold));
-            message.AddText(" on ");
-            message.AddArbitraryDrawable(new PlayedOnText(Score.ScoreInfo.Date, false)
-            {
-                Font = OsuFont.Style.Body.With(weight: FontWeight.SemiBold),
-            });
+            // Replay identification banner intentionally omitted for unobstructed replay viewing.
 
-            ReplayOverlay.SetMessage(new ScrollingMessage(message)
-            {
-                Y = 96,
-                Anchor = Anchor.TopCentre,
-                Origin = Anchor.TopCentre,
-            });
+
 
             RulesetSkinProvidingContainer rulesetSkinProvider;
             AddInternal(rulesetSkinProvider = new RulesetSkinProvidingContainer(GameplayState.Ruleset, GameplayState.Beatmap, Beatmap.Value.Skin)
