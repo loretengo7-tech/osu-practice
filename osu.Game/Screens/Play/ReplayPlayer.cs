@@ -12,7 +12,6 @@ using osu.Framework.Input.Events;
 using osu.Framework.Screens;
 using osu.Game.Beatmaps;
 using osu.Game.Configuration;
-using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
 using osu.Game.Input.Bindings;
 using osu.Game.Rulesets.Mods;
@@ -21,7 +20,6 @@ using osu.Game.Screens.Play.HUD;
 using osu.Game.Screens.Play.Leaderboards;
 using osu.Game.Screens.Play.PlayerSettings;
 using osu.Game.Screens.Ranking;
-using osu.Game.Screens.Ranking.Expanded;
 using osu.Game.Skinning;
 using osu.Game.Users;
 
@@ -109,7 +107,6 @@ namespace osu.Game.Screens.Play
             ReplayOverlay.Settings.AddAtStart(playbackSettings);
 
             // Replay identification banner intentionally omitted for unobstructed replay viewing.
-
 
 
             RulesetSkinProvidingContainer rulesetSkinProvider;
