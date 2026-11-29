@@ -3,10 +3,8 @@
 
 using System;
 using System.Linq;
-using System.Collections.Generic;
-using osu.Game.Rulesets.Mods;
-using osu.Game.Rulesets.Osu.Mods;
 using osu.Framework.Screens;
+using osu.Game.Rulesets.Mods;
 using osu.Game.Scoring;
 
 namespace osu.Game.Screens.Play
@@ -27,26 +25,12 @@ namespace osu.Game.Screens.Play
 
         public override void OnEntering(ScreenTransitionEvent e)
         {
-            // These are replay-only options stored with the original score. Work on cloned
-            // mods so the saved score's original mod list is not edited by replay playback.
+            // Replay-only marker mods transform a cloned mod list. The core loader does not
+            // depend on ruleset-specific mod classes, and the saved score remains untouched.
             var replayMods = Score.Mods.Select(mod => mod.DeepClone()).ToList();
 
-            bool hiddenReplay = replayMods.RemoveAll(mod => mod is OsuModPracticeReplayHidden) > 0;
-            bool replayDoubleTime = replayMods.RemoveAll(mod => mod is OsuModPracticeReplayDoubleTime) > 0;
-
-            // Replay DT only replaces Practice Timewarp when Timewarp was part of the original
-            // play. Without it, the marker is removed and the replay remains unchanged.
-            bool hasPracticeTimewarp = replayMods.Any(mod => mod is OsuModPracticeTimewarp);
-
-            if (replayDoubleTime && hasPracticeTimewarp)
-            {
-                replayMods.RemoveAll(mod => mod is OsuModPracticeTimewarp);
-                replayMods.Add(new OsuModDoubleTime());
-            }
-
-            // Apply the engine's standard Hidden implementation to the replay only.
-            if (hiddenReplay && !replayMods.Any(mod => mod is OsuModHidden))
-                replayMods.Add(new OsuModHidden());
+            foreach (var replayTransform in replayMods.OfType<IReplayModTransform>().ToArray())
+                replayTransform.ApplyToReplayMods(replayMods);
 
             Mods.Value = replayMods;
             Ruleset.Value = Score.Ruleset;
