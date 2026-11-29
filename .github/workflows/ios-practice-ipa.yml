@@ -18,11 +18,17 @@ permissions:
 
 jobs:
   build-ios:
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+
+      - name: Select and verify Xcode 27.2
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          xcodebuild -version
+          xcodebuild -version | grep -Fx 'Xcode 27.2'
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v5
