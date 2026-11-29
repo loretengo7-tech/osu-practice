@@ -19,7 +19,7 @@ permissions:
 jobs:
   build-ios:
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 360
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -46,6 +46,7 @@ jobs:
           dotnet publish osu.iOS/osu.iOS.csproj
           -c Release
           -f net10.0-ios
+          --no-restore
           -p:RuntimeIdentifier=ios-arm64
           -p:BuildIpa=true
           -p:EnableCodeSigning=false
