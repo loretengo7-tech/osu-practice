@@ -131,13 +131,9 @@ namespace osu.Game.Screens.Play
 
         public override void OnEntering(ScreenTransitionEvent e)
         {
-            // Practice Timewarp is a gameplay-only aid. Replays must always start at normal
-            // speed, including their audio, regardless of the rate used during the original play.
-            foreach (var rateAdjust in GameplayState.Mods.OfType<ModRateAdjust>())
-            {
-                rateAdjust.SpeedChange.Value = 1.0;
-            }
-
+            // ReplayPlayerLoader has already applied replay-only options. Preserve the saved
+            // Practice Timewarp rate when Replay DT is off; when Replay DT is on, Timewarp
+            // has been replaced with the standard Double Time mod, including its audio rate.
             base.OnEntering(e);
         }
 
