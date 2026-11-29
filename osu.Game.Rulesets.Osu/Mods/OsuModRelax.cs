@@ -26,6 +26,12 @@ namespace osu.Game.Rulesets.Osu.Mods
             base.IncompatibleMods.Concat(new[] { typeof(OsuModAutopilot), typeof(OsuModMagnetised), typeof(OsuModAlternate), typeof(OsuModSingleTap) }).ToArray();
 
         /// <summary>
+        /// Practice variants may lower this to make automatic clicking less forgiving.
+        /// 100 means the normal Relax hit window; 0 disables automatic hits.
+        /// </summary>
+        protected virtual float ClickAssistIntensity => 100;
+
+        /// <summary>
         /// How early before a hitobject's start time to trigger a hit.
         /// </summary>
         public const float RELAX_LENIENCY = 12;
@@ -127,7 +133,12 @@ namespace osu.Game.Rulesets.Osu.Mods
                     return;
 
                 Debug.Assert(circle.HitObject.HitWindows != null);
-                requiresHit |= circle.HitObject.HitWindows.CanBeHit(time - circle.HitObject.StartTime);
+                float intensity = ClickAssistIntensity;
+                if (intensity <= 0)
+                    return;
+
+                double offset = time - circle.HitObject.StartTime;
+                requiresHit |= circle.HitObject.HitWindows.CanBeHit(offset * (100.0 / intensity));
             }
 
             void changeState(bool down)
