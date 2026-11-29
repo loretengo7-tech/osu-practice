@@ -42,17 +42,17 @@ namespace osu.Game.Rulesets.Osu.Mods
 
         public virtual void Update(Playfield playfield)
         {
-            if (currentFrame == replayFrames.Count - 1) return;
+            if (CurrentFrame == ReplayFrames.Count - 1) return;
 
             double time = playfield.Clock.CurrentTime;
 
             // Very naive implementation of autopilot based on proximity to replay frames.
             // Special case for the first frame is required to ensure the mouse is in a sane position until the actual time of the first frame is hit.
             // TODO: this needs to be based on user interactions to better match stable (pausing until judgement is registered).
-            if (currentFrame < 0 || Math.Abs(replayFrames[currentFrame + 1].Time - time) <= Math.Abs(replayFrames[currentFrame].Time - time))
+            if (CurrentFrame < 0 || Math.Abs(ReplayFrames[CurrentFrame + 1].Time - time) <= Math.Abs(ReplayFrames[CurrentFrame].Time - time))
             {
-                currentFrame++;
-                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(replayFrames[currentFrame].Position) }.Apply(inputManager.CurrentState, inputManager);
+                CurrentFrame++;
+                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(ReplayFrames[CurrentFrame].Position) }.Apply(InputManager.CurrentState, InputManager);
             }
 
             // TODO: Implement the functionality to automatically spin spinners
@@ -61,11 +61,11 @@ namespace osu.Game.Rulesets.Osu.Mods
         public void ApplyToDrawableRuleset(DrawableRuleset<OsuHitObject> drawableRuleset)
         {
             // Grab the input manager to disable the user's cursor, and for future use
-            inputManager = ((DrawableOsuRuleset)drawableRuleset).KeyBindingInputManager;
-            inputManager.AllowUserCursorMovement = false;
+            InputManager = ((DrawableOsuRuleset)drawableRuleset).KeyBindingInputManager;
+            InputManager.AllowUserCursorMovement = false;
 
             // Generate the replay frames the cursor should follow
-            replayFrames = new OsuAutoGenerator(drawableRuleset.Beatmap, drawableRuleset.Mods).Generate().Frames.Cast<OsuReplayFrame>().ToList();
+            ReplayFrames = new OsuAutoGenerator(drawableRuleset.Beatmap, drawableRuleset.Mods).Generate().Frames.Cast<OsuReplayFrame>().ToList();
         }
     }
 }
