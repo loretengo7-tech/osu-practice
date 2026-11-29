@@ -13,6 +13,10 @@ on:
       - "osu.Game.Rulesets.Osu/**"
       - ".github/workflows/ios-practice-ipa.yml"
 
+concurrency:
+  group: ios-practice-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
