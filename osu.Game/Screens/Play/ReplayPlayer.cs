@@ -16,7 +16,6 @@ using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
 using osu.Game.Input.Bindings;
 using osu.Game.Rulesets.Mods;
-using osu.Game.Rulesets.Osu.Mods;
 using osu.Game.Scoring;
 using osu.Game.Screens.Play.HUD;
 using osu.Game.Screens.Play.Leaderboards;
@@ -137,10 +136,9 @@ namespace osu.Game.Screens.Play
         {
             // Practice Timewarp is a gameplay-only aid. Replays must always start at normal
             // speed, including their audio, regardless of the rate used during the original play.
-            foreach (var timewarp in GameplayState.Mods.OfType<OsuModPracticeTimewarp>())
+            foreach (var rateAdjust in GameplayState.Mods.OfType<ModRateAdjust>())
             {
-                timewarp.SpeedChange.Value = 1.0;
-                timewarp.AdjustPitch.Value = false;
+                rateAdjust.SpeedChange.Value = 1.0;
             }
 
             base.OnEntering(e);
