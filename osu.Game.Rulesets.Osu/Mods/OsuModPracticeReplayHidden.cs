@@ -15,7 +15,7 @@ namespace osu.Game.Rulesets.Osu.Mods
     public class OsuModPracticeReplayHidden : Mod, IApplicableMod, IReplayModTransform
     {
         public override string Name => "Hidden Replay";
-        public override string Acronym => "HR";
+        public override string Acronym => "HRe";
         public override ModType Type => ModType.Fun;
         public override LocalisableString Description => "Apply the standard Hidden visual effect only while watching a replay.";
         public override bool Ranked => false;
