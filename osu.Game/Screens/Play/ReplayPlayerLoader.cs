@@ -32,7 +32,7 @@ namespace osu.Game.Screens.Play
             foreach (var replayTransform in replayMods.OfType<IReplayModTransform>().ToArray())
                 replayTransform.ApplyToReplayMods(replayMods);
 
-            Mods.Value = replayMods;
+            Mods.Value = replayMods.ToArray();
             Ruleset.Value = Score.Ruleset;
 
             base.OnEntering(e);
