@@ -68,7 +68,8 @@ namespace osu.Game.Screens.Play
         }
 
         public ReplayPlayer(Score score, PlayerConfiguration? configuration = null)
-            : this((_, _) => score, configuration)
+            // Replay-only mod transformations must not mutate the stored score or its results.
+            : this((_, _) => score.DeepClone(), configuration)
         {
         }
 
