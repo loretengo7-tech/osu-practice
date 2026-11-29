@@ -8,10 +8,8 @@ using osu.Framework.Input.StateChanges;
 using osu.Framework.Localisation;
 using osu.Game.Configuration;
 using osu.Game.Graphics;
-using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Osu.Objects;
 using osu.Game.Rulesets.Osu.Replays;
-using osu.Game.Rulesets.Osu.UI;
 using osu.Game.Rulesets.UI;
 using osuTK;
 
@@ -39,12 +37,12 @@ namespace osu.Game.Rulesets.Osu.Mods
 
         public override void Update(Playfield playfield)
         {
-            if (replayFrames == null || replayFrames.Count == 0)
+            if (ReplayFrames == null || replayFrames.Count == 0)
                 return;
 
             if (replayFrames.Count == 1)
             {
-                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(replayFrames[0].Position) }.Apply(inputManager.CurrentState, inputManager);
+                new MousePositionAbsoluteInput { Position = playfield.ToScreenSpace(replayFrames[0].Position) }.Apply(InputManager.CurrentState, inputManager);
                 return;
             }
 
@@ -56,7 +54,7 @@ namespace osu.Game.Rulesets.Osu.Mods
                 return;
             }
 
-            while (currentFrame < replayFrames.Count - 2 && replayFrames[currentFrame + 1].Time < time)
+            while (CurrentFrame < replayFrames.Count - 2 && replayFrames[currentFrame + 1].Time < time)
                 currentFrame++;
 
             if (currentFrame >= replayFrames.Count - 1)
