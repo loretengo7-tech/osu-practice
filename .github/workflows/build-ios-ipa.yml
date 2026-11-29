@@ -1,0 +1,64 @@
+name: Build iOS IPA (Xcode 27.2)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - offline-practice-assist-timewarp
+    paths:
+      - 'osu.iOS/**'
+      - 'osu.Game/**'
+      - 'osu.Game.Rulesets.Osu/**'
+      - '.github/workflows/build-ios-ipa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    name: Publish iOS IPA
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          xcodebuild -version
+          test "$(xcodebuild -version | grep 'Xcode ' | awk '{print $2}')" = "27.2"
+
+      - name: Install .NET 10.0.402
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.402'
+
+      - name: Install iOS workload
+        run: dotnet workload install ios --version 10.0.402
+
+      - name: Publish unsigned IPA
+        run: |
+          dotnet publish osu.iOS/osu.iOS.csproj \
+            --configuration Release \
+            --framework net10.0-ios \
+            --runtime ios-arm64 \
+            --property:BuildIpa=true \
+            --property:ArchiveOnBuild=true \
+            --property:CodesignKey=- \
+            --property:CodesignProvision=
+
+      - name: Collect IPA
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          find osu.iOS/bin/Release -type f -name '*.ipa' -print -exec cp '{}' artifacts/osu-practice-ios.ipa \;
+          test -s artifacts/osu-practice-ios.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: osu-practice-ios-ipa-xcode-27.2
+          path: artifacts/osu-practice-ios.ipa
+          if-no-files-found: error
+          retention-days: 14
