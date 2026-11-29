@@ -16,6 +16,7 @@ using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
 using osu.Game.Input.Bindings;
 using osu.Game.Rulesets.Mods;
+using osu.Game.Rulesets.Osu.Mods;
 using osu.Game.Scoring;
 using osu.Game.Screens.Play.HUD;
 using osu.Game.Screens.Play.Leaderboards;
@@ -130,6 +131,19 @@ namespace osu.Game.Screens.Play
             config.BindWith(OsuSetting.BeatmapSkins, rulesetSkinProvider.BeatmapSkins);
             config.BindWith(OsuSetting.BeatmapColours, rulesetSkinProvider.BeatmapColours);
             config.BindWith(OsuSetting.BeatmapHitsounds, rulesetSkinProvider.BeatmapHitsounds);
+        }
+
+        public override void OnEntering(ScreenTransitionEvent e)
+        {
+            // Practice Timewarp is a gameplay-only aid. Replays must always start at normal
+            // speed, including their audio, regardless of the rate used during the original play.
+            foreach (var timewarp in GameplayState.Mods.OfType<OsuModPracticeTimewarp>())
+            {
+                timewarp.SpeedChange.Value = 1.0;
+                timewarp.AdjustPitch.Value = false;
+            }
+
+            base.OnEntering(e);
         }
 
         protected override void PrepareReplay()
