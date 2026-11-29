@@ -225,16 +225,14 @@ namespace osu.Game.Screens.Play
 
             replayLoaded.BindValueChanged(e =>
             {
+                // Keep the mod icons out of the way while watching a replay.
+                // In normal gameplay, retain the usual mod display.
+                ModDisplay.FadeTo(e.NewValue ? 0 : 1, 200, FADE_EASING);
+
                 if (e.NewValue)
-                {
-                    ModDisplay.FadeIn(1000, FADE_EASING);
                     InputCountController.Margin = new MarginPadding(10) { Bottom = 30 };
-                }
                 else
-                {
-                    ModDisplay.Delay(2000).FadeOut(200);
                     InputCountController.Margin = new MarginPadding(10);
-                }
 
                 updateVisibility();
             }, true);
