@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts
-          find osu.iOS/bin/Release -type f -name '*.ipa' -print -exec cp '{}' artifacts/osu-practice-ios.ipa ;
+          find osu.iOS/bin/Release -type f -name '*.ipa' -print -exec cp '{}' artifacts/osu-practice-ios.ipa \;
           test -s artifacts/osu-practice-ios.ipa
 
       - name: Upload IPA artifact
